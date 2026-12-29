@@ -1,0 +1,28 @@
+name: Windows Build (Rust)
+
+on:
+  push:
+    branches: [main]
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  pull_request:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run unit & integration tests
+        run: cargo test --verbose
+      - name: Build Release EXE
+        run: cargo build --release
+      - name: Run logic self-test on built EXE
+        run: .\target\release\docktip.exe --logictest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DockTip-Windows-x64
+          path: windows/target/release/docktip.exe

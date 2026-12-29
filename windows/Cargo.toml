@@ -1,0 +1,19 @@
+[package]
+name = "docktip"
+version = "0.1.0"
+edition = "2021"
+description = "A lightweight desktop cat pet perched on your taskbar / Dock, inspired by brocketdesign/cat-cursor and DockCat."
+
+[lib]
+name = "docktip"
+path = "src/lib.rs"
+
+[[bin]]
+name = "docktip"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

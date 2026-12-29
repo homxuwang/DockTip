@@ -1,0 +1,7 @@
+windows/target/
+windows/Cargo.lock
+macos/build/
+dist/
+.DS_Store
+*.exe
+*.pdb
