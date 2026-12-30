@@ -135,7 +135,7 @@ extern "system" {
     ) -> HRESULT;
 }
 
-#[link(name = "d3dcompiler_47")]
+#[link(name = "d3dcompiler")]
 extern "system" {
     fn D3DCompile(
         src: *const u8,
